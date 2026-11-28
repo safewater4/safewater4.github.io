@@ -1,0 +1,392 @@
+/* ==========================================================
+   handbook.css – Giao diện trang Cẩm nang Phụ huynh, Giáo viên & Tài liệu In ấn
+   ========================================================== */
+
+.hb-intro {
+  margin-bottom: 14px;
+}
+
+/* Thanh Tab dính (Sticky) dưới Header */
+.hb-tabs-wrap {
+  position: -webkit-sticky;
+  position: sticky;
+  top: calc(var(--sw-header-h, 60px) + 6px);
+  z-index: 40;
+  margin: 12px 0 22px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--bd);
+  box-shadow: 0 8px 24px rgba(10, 74, 138, 0.12);
+}
+
+:root[data-theme="dark"] .hb-tabs-wrap {
+  background: rgba(18, 48, 74, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hb-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.hb-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.hb-tab {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--mu);
+  font: 700 15px "Baloo 2", Nunito, system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.hb-tab:hover {
+  color: var(--pr);
+  background: rgba(10, 132, 214, 0.08);
+}
+
+.hb-tab.active {
+  background: linear-gradient(90deg, #0a84d6, #00b4d8);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(10, 132, 214, 0.35);
+}
+
+/* Các phân mục chạy dọc */
+.hb-section {
+  scroll-margin-top: calc(var(--sw-header-h, 60px) + 74px);
+  margin-bottom: 34px;
+}
+
+.hb-section-lead {
+  color: var(--mu);
+  margin: -4px 0 16px;
+}
+
+/* Checklist Phụ huynh */
+.hb-progress-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.hb-progress-meta {
+  font-weight: 700;
+  color: var(--pr);
+}
+
+.hb-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.hb-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 2px solid var(--bd);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.hb-check-item:hover {
+  border-color: var(--pr);
+  transform: translateY(-2px);
+}
+
+.hb-check-item.is-done {
+  border-color: var(--gn);
+  background: rgba(26, 159, 90, 0.08);
+}
+
+.hb-check-item input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--gn);
+  flex: none;
+  cursor: pointer;
+}
+
+.hb-check-title {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.hb-check-desc {
+  display: block;
+  font-size: 14px;
+  color: var(--mu);
+}
+
+.hb-parent-tips {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.hb-tip-card h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+/* Kịch bản Giáo viên */
+.hb-timeline {
+  display: grid;
+  gap: 12px;
+}
+
+.hb-step {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.hb-step-time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0a84d6, #00b4d8);
+  color: #fff;
+  font: 800 14px "Baloo 2", Nunito, sans-serif;
+  text-align: center;
+}
+
+.hb-step-body h3 {
+  margin: 0 0 6px;
+}
+
+.hb-step-body ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.hb-teacher-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .hb-step {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .hb-step-time {
+    justify-self: start;
+  }
+}
+
+/* Kho Tài liệu In ấn (Chuẩn A4) */
+.hb-posters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.hb-poster-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hb-poster {
+  background: #fff;
+  color: #0b2540;
+  border-radius: 18px;
+  border: 3px solid #0a84d6;
+  padding: 18px;
+  box-shadow: 0 10px 26px rgba(10, 74, 138, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 390px;
+}
+
+.hb-poster--warn {
+  border-color: #e5383b;
+}
+
+.hb-poster--check {
+  border-color: #1a9f5a;
+}
+
+.hb-poster__badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font: 800 12px "Baloo 2", Nunito, sans-serif;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background: #0a84d6;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.hb-poster--warn .hb-poster__badge {
+  background: #e5383b;
+}
+
+.hb-poster--check .hb-poster__badge {
+  background: #1a9f5a;
+}
+
+.hb-poster__title {
+  margin: 0 0 10px;
+  font: 800 22px/1.2 "Baloo 2", Nunito, sans-serif;
+  color: #0b2540;
+}
+
+.hb-poster__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.hb-poster__list li {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f2f9ff;
+  border-left: 4px solid #0a84d6;
+}
+
+.hb-poster--warn .hb-poster__list li {
+  background: #fff5f5;
+  border-left-color: #e5383b;
+}
+
+.hb-poster--check .hb-poster__list li {
+  background: #f2fbf6;
+  border-left-color: #1a9f5a;
+}
+
+.hb-poster__footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.hb-poster__hotline {
+  background: #e5383b;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.hb-print-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Chế độ In A4: chỉ in đúng áp phích được chọn */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body.is-printing-poster > *:not(main),
+  body.is-printing-poster .hb-intro,
+  body.is-printing-poster .hb-tabs-wrap,
+  body.is-printing-poster #sec-parent,
+  body.is-printing-poster #sec-teacher,
+  body.is-printing-poster #sec-print > h2,
+  body.is-printing-poster #sec-print > .hb-section-lead,
+  body.is-printing-poster .hb-print-btn,
+  body.is-printing-poster .ai-fab,
+  body.is-printing-poster .ai-widget {
+    display: none !important;
+  }
+
+  body.is-printing-poster main {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  body.is-printing-poster .hb-posters-grid {
+    display: block;
+  }
+
+  body.is-printing-poster .hb-poster-wrap {
+    display: none;
+  }
+
+  body.is-printing-poster .hb-poster-wrap.is-print-target {
+    display: block;
+  }
+
+  body.is-printing-poster .hb-poster {
+    min-height: 255mm;
+    padding: 20mm;
+    border-width: 6px;
+    box-shadow: none;
+    font-size: 18px;
+  }
+
+  body.is-printing-poster .hb-poster__title {
+    font-size: 34px;
+    margin-bottom: 18px;
+  }
+
+  body.is-printing-poster .hb-poster__badge {
+    font-size: 16px;
+    padding: 6px 16px;
+  }
+
+  body.is-printing-poster .hb-poster__list {
+    gap: 16px;
+    font-size: 20px;
+  }
+
+  body.is-printing-poster .hb-poster__list li {
+    padding: 16px;
+  }
+
+  body.is-printing-poster .hb-poster__footer {
+    font-size: 16px;
+    padding-top: 14px;
+  }
+}

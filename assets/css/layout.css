@@ -27,6 +27,20 @@ nav a{font-weight:700;border-radius:20px}
 nav a.on{background:#fff;color:#0057b8}
 .logo{font-size:24px;text-shadow:0 2px 6px #0004}
 footer{background:linear-gradient(90deg,#003a80,#0a84d6);border-radius:28px 28px 0 0}
+@media(min-width:761px){
+  header{flex-wrap:nowrap;gap:6px;padding:8px 12px}
+  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;gap:2px}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;flex:none;padding:6px 10px;font-size:14px}
+  .header-navigation nav a.nav-compact{padding:6px 10px;justify-content:center}
+  .header-navigation nav a.nav-compact .nav-label{display:none}
+  .header-navigation nav a.nav-compact svg{width:18px;height:18px;margin:0}
+}
+@media(min-width:761px) and (max-width:1120px){
+  .logo{font-size:20px}
+  .logo .lg{width:32px;height:32px}
+  nav a{padding:5px 8px;font-size:13px;gap:4px}
+}
 @media(max-width:760px){
   header{padding:8px 10px;gap:6px;border-radius:0 0 16px 16px}
   .logo{font-size:20px;order:1}

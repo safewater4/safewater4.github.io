@@ -25,6 +25,7 @@
   const NAV=[
     ['home','home','Trang chủ','index.html'],
     ['kienthuc','book','Kiến thức','kien-thuc/index.html'],
+    ['camnang','news','Cẩm nang','cam-nang/index.html'],
     ['trochoi','game','Trò chơi','tro-choi/index.html'],
     ['bando','pin','Bản đồ','ban-do/index.html'],
     ['kiemtra','shield','Kiểm tra','kiem-tra/index.html'],
@@ -40,8 +41,9 @@
 <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu điều hướng" aria-controls="mobile-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <nav aria-label="Điều hướng chính">${NAV.map(n=>{
   const isHome=n[0]==='home';
-  const cls=[n[0]===active?'on':'',isHome?'nav-home':''].filter(Boolean).join(' ');
-  return `<a href="${SW.url(n[3])}"${cls?` class="${cls}"`:''} title="${n[2]}" aria-label="${n[2]}">${ico(n[1])}${isHome?'':n[2]}</a>`;
+  const isIconOnlyDesktop=n[0]==='trochoi'||n[0]==='bando';
+  const cls=[n[0]===active?'on':'',isHome?'nav-home':'',isIconOnlyDesktop?'nav-compact':''].filter(Boolean).join(' ');
+  return `<a href="${SW.url(n[3])}"${cls?` class="${cls}"`:''} title="${n[2]}" aria-label="${n[2]}">${ico(n[1])}${isHome?'':`<span class="nav-label">${n[2]}</span>`}</a>`;
 }).join('')}</nav>
 </div>
 <div class="header-actions">

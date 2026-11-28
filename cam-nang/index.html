@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../" data-nav="camnang" translate="no" class="notranslate">
+<head>
+<meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cẩm nang Phụ huynh, Giáo viên &amp; Tài liệu In ấn – SafeWater</title>
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/handbook.css">
+</head>
+<body>
+<!-- Header, menu, nút SOS và footer do assets/js/core/layout.js dựng tự động -->
+<main>
+  <h1><svg class="i3 hi"><use href="#c-news"/></svg> Cẩm nang Phụ huynh &amp; Giáo viên</h1>
+  <p class="mu hb-intro">Tài liệu đồng hành cùng gia đình và nhà trường trong phòng, chống đuối nước cho học sinh. Chọn tab bên dưới hoặc cuộn dọc để xem toàn bộ nội dung.</p>
+
+  <div class="hb-tabs-wrap">
+    <div class="hb-tabs" id="hb-tabs" role="tablist" aria-label="Chuyển mục cẩm nang"></div>
+  </div>
+
+  <section class="hb-section" id="sec-parent" aria-labelledby="sec-parent-title">
+    <h2 id="sec-parent-title"><svg class="i3 hi"><use href="#c-user"/></svg> Dành cho Phụ huynh: Bảng kiểm an toàn</h2>
+    <p class="hb-section-lead">Cha mẹ cùng rà soát và đánh dấu các điểm nguy cơ quanh nhà, nương rẫy và ao hồ tưới tiêu.</p>
+    <div class="card">
+      <div class="hb-progress-box">
+        <span class="hb-progress-meta" id="hb-progress-meta">Đã kiểm tra: 0/6 hạng mục</span>
+        <button type="button" class="b o" id="hb-checklist-reset">Đặt lại</button>
+      </div>
+      <div class="bar" style="margin-bottom:14px"><i id="hb-progress-fill" style="width:0%;background:var(--gn)"></i></div>
+      <div class="hb-checklist" id="hb-checklist"></div>
+    </div>
+    <div class="hb-parent-tips" id="hb-parent-tips"></div>
+  </section>
+
+  <section class="hb-section" id="sec-teacher" aria-labelledby="sec-teacher-title">
+    <h2 id="sec-teacher-title"><svg class="i3 hi"><use href="#c-book"/></svg> Dành cho Giáo viên: Kịch bản 15 phút</h2>
+    <p class="hb-section-lead">Gợi ý tổ chức tiết sinh hoạt dưới cờ hoặc hoạt động trải nghiệm trên lớp kết hợp SafeWater.</p>
+    <div class="hb-timeline" id="hb-teacher-timeline"></div>
+    <div class="hb-teacher-actions">
+      <a class="b" href="../kien-thuc/index.html">Mở kho Kiến thức</a>
+      <a class="b" href="../kiem-tra/index.html">Vào Kiểm tra 14 câu</a>
+      <a class="b o" href="../khao-sat/index.html">Mở Phiếu Khảo sát</a>
+    </div>
+  </section>
+
+  <section class="hb-section" id="sec-print" aria-labelledby="sec-print-title">
+    <h2 id="sec-print-title"><svg class="i3 hi"><use href="#c-clip"/></svg> Kho Áp phích &amp; Tài liệu In ấn (A4)</h2>
+    <p class="hb-section-lead">Bấm nút bên dưới mỗi mẫu để in trực tiếp hoặc lưu thành tệp PDF khổ A4 dán tại lớp học, gia đình và khu vực ao hồ.</p>
+    <div class="hb-posters-grid" id="hb-posters-grid"></div>
+  </section>
+</main>
+
+<script src="../assets/js/core/dom.js"></script>
+<script src="../assets/js/icons/sprite-line.js"></script>
+<script src="../assets/js/icons/sprite-3d.js"></script>
+<script src="../assets/js/core/icons.js"></script>
+<script src="../assets/js/core/layout.js"></script>
+<script src="../assets/js/data/handbook.js"></script>
+<script src="../assets/js/pages/handbook.js"></script>
+</body>
+</html>

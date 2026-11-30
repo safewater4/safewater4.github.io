@@ -11,34 +11,95 @@ SW.data.handbook = {
 
   parentChecklist: [
     {
-      id: 'chk-tank',
-      title: 'Đậy kín bể nước, lu, xô chậu quanh nhà',
-      desc: 'Trẻ nhỏ có thể gặp nguy hiểm chỉ với mực nước nông 5–10 cm nếu không có nắp đậy chắc chắn.'
+      id: 'chk-1',
+      title: 'Đậy kín, che chắn dụng cụ chứa nước',
+      desc: 'Bể, giếng, lu, thùng, xô, chậu… cần có nắp đậy chắc chắn để trẻ nhỏ không bị ngã vào.'
     },
     {
-      id: 'chk-pond',
-      title: 'Rào chắn và đặt biển cảnh báo tại ao hồ tưới tiêu',
-      desc: 'Đặc biệt với ao lót bạt nilon rất trơn trượt: nên làm hàng rào, bậc lên xuống hoặc treo sẵn dây thừng, can nhựa.'
+      id: 'chk-2',
+      title: 'Rào chắn, cảnh báo khu vực nước sâu',
+      desc: 'Ao, hồ tưới tiêu, hồ lót bạt, kênh mương… cần làm hàng rào, biển cảnh báo và bố trí dây/sào thoát hiểm.'
     },
     {
-      id: 'chk-watch',
-      title: 'Luôn có người lớn biết bơi giám sát khi trẻ xuống nước',
-      desc: 'Không giao trẻ nhỏ cho anh chị lớn trông thay ở sông, suối, hồ bơi công cộng.'
+      id: 'chk-3',
+      title: 'Luôn giám sát trẻ khi ở gần hoặc xuống nước',
+      desc: 'Khi trẻ tắm, bơi, vui chơi, đi thuyền, đò… phải có người lớn biết bơi theo sát.'
     },
     {
-      id: 'chk-rain',
-      title: 'Nhắc con tránh xa suối, đập tràn sau mưa lớn',
-      desc: 'Nước lũ vùng cao nguyên lên rất nhanh, đục và chảy xiết, tuyệt đối không lội qua dù thấy nông.'
+      id: 'chk-4',
+      title: 'Không cho trẻ đến gần sông, suối, thác, đập tràn khi mưa lớn, nước chảy xiết',
+      desc: 'Nước lũ vùng cao nguyên dâng nhanh và có dòng xoáy ngầm rất nguy hiểm.'
     },
     {
-      id: 'chk-boat',
-      title: 'Trang bị áo phao đúng kích cỡ khi đi thuyền, đò',
-      desc: 'Kiểm tra khóa cài áo phao chắc chắn trước khi bước xuống phương tiện thủy.'
+      id: 'chk-5',
+      title: 'Trang bị và mặc áo phao đúng cách',
+      desc: 'Luôn kiểm tra khóa cài áo phao khi đi thuyền hoặc tham gia hoạt động trên sông, hồ, biển.'
     },
     {
-      id: 'chk-rule',
-      title: 'Dặn con thuộc lòng quy tắc "Hô – Ném – Chìa"',
-      desc: 'Tuyệt đối không nhảy xuống nước cứu bạn; chỉ hô to, ném vật nổi hoặc chìa gậy dài.'
+      id: 'chk-6',
+      title: 'Cho trẻ học bơi và kỹ năng an toàn dưới nước',
+      desc: 'Rèn kỹ năng thả nổi ngửa, giữ bình tĩnh khi gặp sự cố và cách gọi trợ giúp.'
+    },
+    {
+      id: 'chk-7',
+      title: 'Khi đi biển, chỉ tắm ở khu vực an toàn',
+      desc: 'Chọn bãi tắm có lực lượng cứu hộ, tuân thủ cờ cảnh báo và hướng dẫn của lực lượng chức năng.'
+    },
+    {
+      id: 'chk-8',
+      title: 'Ghi nhớ và hướng dẫn trẻ gọi số khẩn cấp khi cần',
+      desc: '114 (Cứu nạn, cứu hộ), 115 (Cấp cứu y tế) và 111 (Tổng đài bảo vệ trẻ em).'
+    }
+  ],
+
+  parentPosters: [
+    {
+      id: 'mau-1',
+      name: 'Mẫu 1 · Sổ tay ghim ảnh',
+      image: '../assets/img/parent-checklist-1.jpg',
+      alt: 'Bảng kiểm an toàn dành cho phụ huynh SafeWater – Mẫu 1',
+      ticks: [
+        { id: 'chk-1', left: '35.74219%', top: '29.50933%', label: 'Đậy kín, che chắn dụng cụ chứa nước' },
+        { id: 'chk-2', left: '35.74219%', top: '36.97305%', label: 'Rào chắn, cảnh báo khu vực nước sâu' },
+        { id: 'chk-3', left: '35.74219%', top: '44.50587%', label: 'Luôn giám sát trẻ khi ở gần hoặc xuống nước' },
+        { id: 'chk-4', left: '35.74219%', top: '51.96959%', label: 'Không cho trẻ đến gần sông suối, thác, đập tràn khi mưa lớn' },
+        { id: 'chk-5', left: '35.74219%', top: '58.88044%', label: 'Trang bị và mặc áo phao đúng cách' },
+        { id: 'chk-6', left: '35.74219%', top: '65.99862%', label: 'Cho trẻ học bơi và kỹ năng an toàn dưới nước' },
+        { id: 'chk-7', left: '35.74219%', top: '73.39323%', label: 'Khi đi biển, chỉ tắm ở khu vực an toàn' },
+        { id: 'chk-8', left: '35.74219%', top: '81.06427%', label: 'Ghi nhớ và hướng dẫn trẻ gọi số khẩn cấp khi cần' }
+      ]
+    },
+    {
+      id: 'mau-2',
+      name: 'Mẫu 2 · Bảng kiểm hiện đại',
+      image: '../assets/img/parent-checklist-2.jpg',
+      alt: 'Bảng kiểm an toàn dành cho phụ huynh SafeWater – Mẫu 2',
+      ticks: [
+        { id: 'chk-1', left: '8.00781%', top: '31.99724%', label: 'Đậy kín, che chắn dụng cụ chứa nước' },
+        { id: 'chk-2', left: '8.00781%', top: '39.66828%', label: 'Rào chắn, cảnh báo khu vực nước sâu' },
+        { id: 'chk-3', left: '8.00781%', top: '47.20111%', label: 'Luôn giám sát trẻ khi ở gần hoặc xuống nước' },
+        { id: 'chk-4', left: '8.00781%', top: '55.28680%', label: 'Không cho trẻ đến gần sông suối, thác, đập tràn khi mưa lớn' },
+        { id: 'chk-5', left: '8.00781%', top: '62.88874%', label: 'Trang bị và mặc áo phao đúng cách' },
+        { id: 'chk-6', left: '8.00781%', top: '71.18176%', label: 'Cho trẻ học bơi và kỹ năng an toàn dưới nước' },
+        { id: 'chk-7', left: '8.00781%', top: '78.50726%', label: 'Khi đi biển, chỉ tắm ở khu vực an toàn' },
+        { id: 'chk-8', left: '8.00781%', top: '87.07671%', label: 'Ghi nhớ và hướng dẫn trẻ gọi số khẩn cấp khi cần' }
+      ]
+    },
+    {
+      id: 'mau-3',
+      name: 'Mẫu 3 · Thẻ màu pastel',
+      image: '../assets/img/parent-checklist-3.jpg',
+      alt: 'Bảng kiểm an toàn dành cho phụ huynh SafeWater – Mẫu 3',
+      ticks: [
+        { id: 'chk-1', left: '36.42578%', top: '25.22460%', label: 'Đậy kín, che chắn dụng cụ chứa nước' },
+        { id: 'chk-2', left: '36.32812%', top: '31.09883%', label: 'Rào chắn, cảnh báo khu vực nước sâu' },
+        { id: 'chk-3', left: '36.23047%', top: '36.83483%', label: 'Luôn giám sát trẻ khi ở gần hoặc xuống nước' },
+        { id: 'chk-4', left: '36.13281%', top: '42.84727%', label: 'Không cho trẻ đến gần sông suối, thác, đập tràn khi mưa lớn' },
+        { id: 'chk-5', left: '35.93750%', top: '48.92882%', label: 'Trang bị và mặc áo phao đúng cách' },
+        { id: 'chk-6', left: '35.93750%', top: '55.42502%', label: 'Cho trẻ học bơi và kỹ năng an toàn dưới nước' },
+        { id: 'chk-7', left: '35.93750%', top: '61.99032%', label: 'Khi đi biển, chỉ tắm ở khu vực an toàn' },
+        { id: 'chk-8', left: '36.03516%', top: '68.69385%', label: 'Ghi nhớ và hướng dẫn trẻ gọi số khẩn cấp khi cần' }
+      ]
     }
   ],
 
@@ -49,7 +110,7 @@ SW.data.handbook = {
     },
     {
       title: 'Số khẩn cấp cần lưu trong gia đình',
-      text: 'Ghi nhớ và dán ở nơi dễ thấy: 115 (Cấp cứu Y tế), 111 (Tổng đài Quốc gia Bảo vệ Trẻ em), 114 (Cứu nạn cứu hộ).'
+      text: '114: Cứu nạn, cứu hộ (ứng cứu dưới nước, mưa lũ) · 115: Cấp cứu Y tế (hướng dẫn sơ cứu, xe cứu thương) · 111: Tổng đài Quốc gia Bảo vệ Trẻ em.'
     }
   ],
 
@@ -82,47 +143,25 @@ SW.data.handbook = {
 
   posters: [
     {
-      id: 'poster-rescue',
-      variant: '',
-      badge: 'Quy tắc vàng cứu đuối',
-      title: 'GẶP NGƯỜI ĐUỐI NƯỚC: HÔ – NÉM – CHÌA',
-      items: [
-        '1. HÔ TO: Kêu gọi người lớn xung quanh đến ứng cứu ngay lập tức.',
-        '2. NÉM PHAO: Ném phao tròn, can nhựa rỗng đậy kín nắp hoặc chai nhựa buộc dây cho nạn nhân bám.',
-        '3. CHÌA GẬY: Đứng vững trên bờ, chìa cành cây, sào dài hoặc dây thừng để kéo vào nơi an toàn.',
-        '4. KHÔNG NHẢY XUỐNG: Học sinh chưa qua huấn luyện cứu hộ tuyệt đối không tự ý nhảy xuống nước.'
-      ],
-      footerNote: 'SafeWater – Giáo dục phòng chống đuối nước',
-      hotline: 'GỌI 115 · 111'
+      id: 'poster-ho-nem-chia',
+      name: 'Quy tắc: Hô – Ném – Chìa',
+      image: '../assets/img/poster-ho-nem-chia.jpg',
+      alt: 'Áp phích Quy tắc vàng cứu đuối: Hô – Ném – Chìa SafeWater',
+      downloadName: 'SafeWater-Poster-Ho-Nem-Chia.jpg'
     },
     {
-      id: 'poster-pond',
-      variant: 'hb-poster--warn',
-      badge: 'Cảnh báo địa bàn cao nguyên',
-      title: 'CẨN TRỌNG AO LÓT BẠT & THÁC SUỐI MÙA MƯA',
-      items: [
-        'AO HỒ LÓT BẠT: Thành bạt nilon rất trơn và dốc, nếu trượt chân xuống sẽ không có điểm bám để tự leo lên.',
-        'THÁC GHỀNH, ĐẬP TRÀN: Đá phủ rêu trơn trượt, dòng nước xoáy ngầm và dâng cao đột ngột sau mưa.',
-        'PHÒNG NGỪA: Cần làm hàng rào bảo vệ quanh ao tưới tiêu và treo sẵn sào dài, can nhựa nổi tại bờ ao.',
-        'KHI GẶP SỰ CỐ: Bình tĩnh ngửa mặt thả nổi, giữ hơi thở đều và hô cứu hộ.'
-      ],
-      footerNote: 'Dán tại lớp học & khu vực gần ao hồ',
-      hotline: 'CỨU NẠN 114 · 115'
+      id: 'poster-ao-lot-bat',
+      name: 'Cảnh báo: Ao lót bạt & Thác suối',
+      image: '../assets/img/poster-ao-lot-bat.jpg',
+      alt: 'Áp phích Cảnh báo Ao lót bạt và Thác suối mùa mưa SafeWater',
+      downloadName: 'SafeWater-Poster-Ao-Lot-Bat.jpg'
     },
     {
-      id: 'poster-family',
-      variant: 'hb-poster--check',
-      badge: 'Cẩm nang gia đình',
-      title: '5 VIỆC CHA MẸ LÀM NGAY ĐỂ BẢO VỆ CON',
-      items: [
-        '1. Đậy kín mọi bể chứa nước, xô chậu, hố ga trong khuôn viên nhà.',
-        '2. Không để trẻ tự ý đi tắm sông, suối, hồ hoặc chơi gần ao tưới tiêu.',
-        '3. Luôn mặc áo phao đúng chuẩn khi di chuyển bằng thuyền, đò.',
-        '4. Cho trẻ học bơi an toàn và kỹ năng tự nổi, xử lý chuột rút.',
-        '5. Nhắc trẻ nhớ quy tắc Hô – Ném – Chìa và số cấp cứu 115.'
-      ],
-      footerNote: 'Phụ huynh & Nhà trường chung tay vì trẻ em',
-      hotline: 'KHẨN CẤP 115'
+      id: 'poster-5-viec-cha-me',
+      name: 'Gia đình: 5 việc cha mẹ làm ngay',
+      image: '../assets/img/poster-5-viec-cha-me.jpg',
+      alt: 'Áp phích 5 việc cha mẹ làm ngay để bảo vệ con SafeWater',
+      downloadName: 'SafeWater-Poster-5-Viec-Cha-Me.jpg'
     }
   ]
 };

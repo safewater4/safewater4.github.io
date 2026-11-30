@@ -1,9 +1,32 @@
-/* pages/handbook.js – Logic trang Cẩm nang: Sticky Tab, Scroll Spy, Checklist & In Poster A4 */
+/* pages/handbook.js – Logic trang Cẩm nang: Sticky Tab, Scroll Spy, Poster Phụ huynh tương tác & In A4 */
 (function () {
   const DATA = window.SW && window.SW.data && window.SW.data.handbook;
   if (!DATA) return;
 
-  const STORAGE_KEY = 'safewater-parent-checklist-v1';
+  const STORAGE_KEY = 'safewater-parent-checklist-v2';
+  const STYLE_KEY = 'safewater-parent-style-v1';
+
+  let currentStyleId = loadStyleId();
+
+  function loadStyleId() {
+    try {
+      const saved = localStorage.getItem(STYLE_KEY);
+      if (DATA.parentPosters && DATA.parentPosters.some((p) => p.id === saved)) {
+        return saved;
+      }
+    } catch {
+      /* Bỏ qua */
+    }
+    return (DATA.parentPosters && DATA.parentPosters[0] && DATA.parentPosters[0].id) || 'mau-1';
+  }
+
+  function saveStyleId(id) {
+    try {
+      localStorage.setItem(STYLE_KEY, id);
+    } catch {
+      /* Bỏ qua */
+    }
+  }
 
   function loadCheckedMap() {
     try {
@@ -40,47 +63,136 @@
       .join('');
   }
 
-  function renderParentSection() {
-    const listEl = document.getElementById('hb-checklist');
-    const tipsEl = document.getElementById('hb-parent-tips');
+  function renderParentGallery() {
+    const galleryEl = document.getElementById('hb-parent-gallery');
+    if (!galleryEl || !DATA.parentPosters) return;
+    galleryEl.innerHTML = DATA.parentPosters
+      .map(
+        (p) => `
+          <button type="button" class="hb-gallery-card" data-open-poster="${p.id}">
+            <div class="hb-gallery-thumb">
+              <img src="${p.image}" alt="${p.alt}" loading="lazy">
+              <span class="hb-gallery-badge">Bấm để mở &amp; in</span>
+            </div>
+            <div class="hb-gallery-title">${p.name}</div>
+          </button>
+        `
+      )
+      .join('');
+  }
+
+  function renderModalPoster(posterId) {
+    const poster = (DATA.parentPosters || []).find((p) => p.id === posterId);
+    const canvasEl = document.getElementById('hb-modal-canvas');
+    const titleEl = document.getElementById('hb-modal-title');
+    const dlEl = document.getElementById('hb-modal-download');
+    const countEl = document.getElementById('hb-modal-count');
+    const resetEl = document.getElementById('hb-modal-reset');
+    if (!poster || !canvasEl) return;
+
+    currentStyleId = poster.id;
+    saveStyleId(poster.id);
+    if (titleEl) titleEl.textContent = poster.name;
+    if (countEl) countEl.hidden = false;
+    if (resetEl) resetEl.hidden = false;
+    if (dlEl) {
+      dlEl.href = poster.image;
+      dlEl.setAttribute('download', `SafeWater-BangKiem-${poster.id}.jpg`);
+    }
+
     const checkedMap = loadCheckedMap();
-
-    if (listEl) {
-      listEl.innerHTML = DATA.parentChecklist
-        .map((item) => {
-          const isDone = Boolean(checkedMap[item.id]);
-          return `
-            <label class="hb-check-item${isDone ? ' is-done' : ''}" for="${item.id}">
-              <input type="checkbox" id="${item.id}" data-id="${item.id}"${isDone ? ' checked' : ''}>
-              <span>
-                <span class="hb-check-title">${item.title}</span>
-                <span class="hb-check-desc">${item.desc}</span>
-              </span>
-            </label>
-          `;
+    canvasEl.innerHTML = `
+      <img src="${poster.image}" alt="${poster.alt}">
+      ${poster.ticks
+        .map((t, idx) => {
+          const itemId = DATA.parentChecklist[idx] ? DATA.parentChecklist[idx].id : `chk-${idx + 1}`;
+          const isChecked = Boolean(checkedMap[itemId]);
+          return `<button type="button" class="hb-tick" style="left:${t.left};top:${t.top}" data-id="${itemId}" aria-label="${t.label}" aria-pressed="${isChecked ? 'true' : 'false'}"></button>`;
         })
-        .join('');
+        .join('')}
+    `;
+  }
 
-      listEl.addEventListener('change', (e) => {
-        const input = e.target;
-        if (!input || input.type !== 'checkbox') return;
-        const map = loadCheckedMap();
-        map[input.dataset.id] = input.checked;
-        saveCheckedMap(map);
-        input.closest('.hb-check-item').classList.toggle('is-done', input.checked);
+  function renderModalInfoPoster(posterId) {
+    const poster = (DATA.posters || []).find((p) => p.id === posterId);
+    const canvasEl = document.getElementById('hb-modal-canvas');
+    const titleEl = document.getElementById('hb-modal-title');
+    const dlEl = document.getElementById('hb-modal-download');
+    const countEl = document.getElementById('hb-modal-count');
+    const resetEl = document.getElementById('hb-modal-reset');
+    if (!poster || !canvasEl) return;
+
+    if (titleEl) titleEl.textContent = poster.name;
+    if (countEl) countEl.hidden = true;
+    if (resetEl) resetEl.hidden = true;
+    if (dlEl) {
+      dlEl.href = poster.image;
+      dlEl.setAttribute('download', poster.downloadName || `${poster.id}.jpg`);
+    }
+
+    canvasEl.innerHTML = `<img src="${poster.image}" alt="${poster.alt}">`;
+  }
+
+  function syncParentCheckStates() {
+    const checkedMap = loadCheckedMap();
+    document.querySelectorAll('#hb-modal-canvas .hb-tick').forEach((btn) => {
+      btn.setAttribute('aria-pressed', checkedMap[btn.dataset.id] ? 'true' : 'false');
+    });
+    updateChecklistProgress();
+  }
+
+  function renderParentSection() {
+    const galleryEl = document.getElementById('hb-parent-gallery');
+    const tipsEl = document.getElementById('hb-parent-tips');
+
+    const modal = document.getElementById('hb-poster-modal');
+    const modalCanvas = document.getElementById('hb-modal-canvas');
+    const modalClose = document.getElementById('hb-modal-close');
+    const modalPrint = document.getElementById('hb-modal-print');
+    const modalReset = document.getElementById('hb-modal-reset');
+
+    renderParentGallery();
+
+    if (galleryEl && modal) {
+      galleryEl.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-open-poster]');
+        if (!card) return;
+        renderModalPoster(card.dataset.openPoster);
         updateChecklistProgress();
+        modal.showModal();
       });
     }
 
-    const resetBtn = document.getElementById('hb-checklist-reset');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
+    if (modalCanvas) {
+      modalCanvas.addEventListener('click', (e) => {
+        const tick = e.target.closest('.hb-tick');
+        if (!tick) return;
+        const map = loadCheckedMap();
+        const itemId = tick.dataset.id;
+        map[itemId] = !map[itemId];
+        saveCheckedMap(map);
+        syncParentCheckStates();
+      });
+    }
+
+    if (modal && modalClose) {
+      modalClose.addEventListener('click', () => modal.close());
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+      });
+    }
+
+    if (modalPrint) {
+      modalPrint.addEventListener('click', () => {
+        document.body.classList.add('is-printing-parent-poster');
+        window.print();
+      });
+    }
+
+    if (modalReset) {
+      modalReset.addEventListener('click', () => {
         saveCheckedMap({});
-        document.querySelectorAll('#hb-checklist input[type="checkbox"]').forEach((cb) => {
-          cb.checked = false;
-          cb.closest('.hb-check-item').classList.remove('is-done');
-        });
-        updateChecklistProgress();
+        syncParentCheckStates();
       });
     }
 
@@ -101,14 +213,11 @@
   }
 
   function updateChecklistProgress() {
-    const meta = document.getElementById('hb-progress-meta');
-    const fill = document.getElementById('hb-progress-fill');
+    const modalCount = document.getElementById('hb-modal-count');
     const total = DATA.parentChecklist.length;
     const map = loadCheckedMap();
     const done = DATA.parentChecklist.filter((item) => map[item.id]).length;
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    if (meta) meta.textContent = `Đã kiểm tra: ${done}/${total} hạng mục (${pct}%)`;
-    if (fill) fill.style.width = pct + '%';
+    if (modalCount) modalCount.textContent = `${done}/${total}`;
   }
 
   function renderTeacherSection() {
@@ -131,46 +240,34 @@
 
   function renderPosters() {
     const el = document.getElementById('hb-posters-grid');
-    if (!el) return;
+    const modal = document.getElementById('hb-poster-modal');
+    if (!el || !DATA.posters) return;
+
     el.innerHTML = DATA.posters
       .map(
         (p) => `
-          <div class="hb-poster-wrap" data-poster-id="${p.id}">
-            <article class="hb-poster ${p.variant}">
-              <div>
-                <span class="hb-poster__badge">${p.badge}</span>
-                <h3 class="hb-poster__title">${p.title}</h3>
-                <ul class="hb-poster__list">
-                  ${p.items.map((item) => `<li>${item}</li>`).join('')}
-                </ul>
-              </div>
-              <div class="hb-poster__footer">
-                <span>${p.footerNote}</span>
-                <span class="hb-poster__hotline">${p.hotline}</span>
-              </div>
-            </article>
-            <button type="button" class="b hb-print-btn" data-print-id="${p.id}">🖨️ In / Lưu PDF mẫu này</button>
-          </div>
+          <button type="button" class="hb-gallery-card" data-open-info-poster="${p.id}">
+            <div class="hb-gallery-thumb">
+              <img src="${p.image}" alt="${p.alt}" loading="lazy">
+            </div>
+            <div class="hb-gallery-title">${p.name}</div>
+          </button>
         `
       )
       .join('');
 
-    el.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-print-id]');
-      if (!btn) return;
-      const targetId = btn.dataset.printId;
-      document.querySelectorAll('.hb-poster-wrap').forEach((wrap) => {
-        wrap.classList.toggle('is-print-target', wrap.dataset.posterId === targetId);
+    if (modal) {
+      el.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-open-info-poster]');
+        if (!card) return;
+        renderModalInfoPoster(card.dataset.openInfoPoster);
+        modal.showModal();
       });
-      document.body.classList.add('is-printing-poster');
-      window.print();
-    });
+    }
 
     window.addEventListener('afterprint', () => {
       document.body.classList.remove('is-printing-poster');
-      document.querySelectorAll('.hb-poster-wrap.is-print-target').forEach((wrap) => {
-        wrap.classList.remove('is-print-target');
-      });
+      document.body.classList.remove('is-printing-parent-poster');
     });
   }
 

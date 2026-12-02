@@ -6,6 +6,7 @@ SW.data.games=[
   {icon:'🛡️',glyph:'mountain',title:'Đội viên tuần tra an toàn',sub:'Nhập vai tuần tra, phát hiện nguy hiểm và giúp người dân',tag:'PHỔ BIẾN',page:'doi-vien-tuan-tra-an-toan.html',status:'play'},
   {icon:'🦸',glyph:'hero',title:'Cuộc chiến cứu người',sub:'Hành động 3D, học cách cứu người an toàn',tag:'3D HÀNH ĐỘNG',page:'cuoc-chien-cuu-nguoi.html',status:'play'},
   {icon:'🃏',glyph:'puzzle',title:'Lật Thẻ Thông Minh',sub:'Lật thẻ tìm cặp hình giống nhau – 100 màn',tag:'TRÍ NHỚ',page:'lat-the-thong-minh.html',status:'play'},
+  {icon:'🧩',glyph:'puzzle',title:'Ghép Hình',sub:'Ghép các dụng cụ cứu hộ để bảo vệ an toàn dưới nước',tag:'GHÉP HÌNH',page:'ghep-hinh-suika.html',status:'play'},
   {icon:'🧩',glyph:'steps',title:'Mê Cung Thủy Quái',sub:'Vượt mê cung, né xoáy nước và đánh bại thủy quái',tag:'PHIÊU LƯU',page:'me-cung-thuy-quai.html',status:'play'}
 ];
 

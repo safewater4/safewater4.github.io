@@ -268,6 +268,9 @@
 
     // Cập nhật nội dung văn bản
     textEl.textContent = options.text || '';
+    if (options.text && window.SW && typeof window.SW.speakVietnamese === 'function') {
+      window.SW.speakVietnamese(options.text);
+    }
 
     // Cập nhật hiệu ứng nổi bật (lấp lánh)
     if (options.highlight) {

@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/css/components.css">
 <style>
 .about-cards .card{display:flex;flex-direction:column;gap:8px;line-height:1.6}
+.about-cards .card[hidden]{display:none}
 .about-cards .card p{margin:0}
 .about-cards .card a{color:var(--pr);word-break:break-all}
 .qr-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px}
@@ -29,17 +30,17 @@
   <h1><svg class="i3 hi"><use href="#c-info"/></svg> Giới thiệu</h1>
   
   <div class="grid about-cards">
-    <div class="card">
+    <div class="card" hidden>
       <h3><svg class="i3 hi"><use href="#c-user"/></svg> Tác giả</h3>
       <p><b>Học sinh:</b> Đàm Minh Nhật</p>
       <p><b>GVHD:</b> Thầy Nguyễn Quang Chính · Thầy Trần Trọng Minh</p>
       <p class="mu">Trường TH & THCS Nguyễn Du</p>
     </div>
 
-    <div class="card">
+    <div class="card" hidden>
       <h3><svg class="i3 hi"><use href="#c-phone"/></svg> Liên hệ</h3>
       <p><b>Đơn vị:</b> Trường TH & THCS Nguyễn Du</p>
-      <p><b>Địa chỉ:</b> Xã Thuận Hạnh, tỉnh Đắk Nông</p>
+      <p><b>Địa chỉ:</b> Xã Thuận Hạnh, tỉnh Lâm Đồng</p>
       <p><b>Email:</b> <a href="mailto:damminhnhat.vietnam@gmail.com">damminhnhat.vietnam@gmail.com</a></p>
     </div>
 

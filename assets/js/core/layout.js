@@ -170,12 +170,12 @@
     </div>
     <div class="ai-widget__options" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:4px">
       <label class="mu" style="cursor:pointer;display:flex;align-items:center;gap:4px">
-        <input type="checkbox" id="ai-w-tts" checked> 🔊 Tự động đọc
+        <input type="checkbox" id="ai-w-tts"> <span id="ai-w-tts-text">🔇 Tự động đọc</span>
       </label>
       <div class="ai-widget__vol-box" style="display:flex;align-items:center;gap:5px">
-        <button type="button" id="ai-w-mute" style="border:none;background:transparent;cursor:pointer;font-size:13px;padding:0" title="Bật/Tắt âm">🔊</button>
-        <input type="range" id="ai-w-vol" min="0" max="1" step="0.05" value="1" style="width:65px;accent-color:var(--pr);cursor:pointer;height:4px" title="Âm lượng">
-        <span id="ai-w-vol-val" style="font-size:11px;min-width:28px;color:var(--mu);text-align:right">100%</span>
+        <button type="button" id="ai-w-mute" style="border:none;background:transparent;cursor:pointer;font-size:13px;padding:0" title="Bật/Tắt âm">🔇</button>
+        <input type="range" id="ai-w-vol" min="0" max="1" step="0.05" value="0" style="width:65px;accent-color:var(--pr);cursor:pointer;height:4px" title="Âm lượng">
+        <span id="ai-w-vol-val" style="font-size:11px;min-width:28px;color:var(--mu);text-align:right">0%</span>
       </div>
     </div>
   </div>
@@ -193,6 +193,12 @@
   const aiTts=$('#ai-w-tts');
   const aiMas=$('#ai-w-mas');
   const aiQk=$('#ai-w-qk');
+
+  const globalSoundEnabled=sessionStorage.getItem('safeWaterGlobalSound')==='on';
+  if(!globalSoundEnabled){
+    sessionStorage.setItem('safeWaterGlobalSound','off');
+  }
+  if(aiTts)aiTts.checked=globalSoundEnabled;
 
   /* Khóa Gemini API tích hợp sẵn (mã hóa Base64 để tránh scanner của GitHub cảnh báo) */
   const _0xsec = 'QVEuQWI4Uk42STRvNGhVbFhzRjE1YWJ2N0RrZ194R0pEQ2QyTzZ3bkxVTkFGS0NCWkxMemc=';
@@ -254,7 +260,8 @@ PHẠM VI HỖ TRỢ ĐA LĨNH VỰC TOÀN DIỆN:
   /* --- Bộ đọc AI giọng nói tiếng Việt tự nhiên (Google Neural Voice) cho Buddy --- */
   let currentAudio=null;
   let audioQueue=[];
-  let speechVolume=1.0;
+  let speechVolume=sessionStorage.getItem('safeWaterGlobalSound')==='on'?1.0:0;
+  let prevSpeechVolume=1.0;
 
   function stopSpeaking(){
     if(currentAudio){
@@ -385,6 +392,10 @@ PHẠM VI HỖ TRỢ ĐA LĨNH VỰC TOÀN DIỆN:
   }
 
   function speakVietnamese(rawText){
+    if(sessionStorage.getItem('safeWaterGlobalSound') !== 'on') {
+      stopSpeaking();
+      return;
+    }
     stopSpeaking();
     const clean=cleanSpeechText(rawText);
     if(!clean)return;
@@ -505,12 +516,37 @@ PHẠM VI HỖ TRỢ ĐA LĨNH VỰC TOÀN DIỆN:
       }
     };
     aiClose.onclick=()=>{aiWidget.setAttribute('hidden','');stopSpeaking();};
-    if(aiTts)aiTts.onchange=()=>{if(!aiTts.checked)stopSpeaking();};
+    if(aiTts)aiTts.onchange=()=>{
+      if(aiTts.checked){
+        sessionStorage.setItem('safeWaterGlobalSound','on');
+        speechVolume=prevSpeechVolume||1.0;
+        if(aiVol)aiVol.value=speechVolume;
+        if(aiVolVal)aiVolVal.textContent=Math.round(speechVolume*100)+'%';
+        if(aiMute)aiMute.textContent='🔊';
+        const ttsText=$('#ai-w-tts-text');
+        if(ttsText)ttsText.textContent='🔊 Tự động đọc';
+      }else{
+        sessionStorage.setItem('safeWaterGlobalSound','off');
+        prevSpeechVolume=speechVolume||prevSpeechVolume;
+        speechVolume=0;
+        if(aiVol)aiVol.value=0;
+        if(aiVolVal)aiVolVal.textContent='0%';
+        if(aiMute)aiMute.textContent='🔇';
+        stopSpeaking();
+        const ttsText=$('#ai-w-tts-text');
+        if(ttsText)ttsText.textContent='🔇 Tự động đọc';
+      }
+    };
 
     // Điều khiển âm lượng và tắt tiếng
     const aiVol=$('#ai-w-vol');
     const aiMute=$('#ai-w-mute');
     const aiVolVal=$('#ai-w-vol-val');
+    const ttsText=$('#ai-w-tts-text');
+    if(aiVol)aiVol.value=speechVolume;
+    if(aiVolVal)aiVolVal.textContent=Math.round(speechVolume*100)+'%';
+    if(aiMute)aiMute.textContent=speechVolume>0?'🔊':'🔇';
+    if(ttsText)ttsText.textContent=speechVolume>0?'🔊 Tự động đọc':'🔇 Tự động đọc';
     if(aiVol){
       aiVol.oninput=()=>{
         speechVolume=parseFloat(aiVol.value);
@@ -520,16 +556,22 @@ PHẠM VI HỖ TRỢ ĐA LĨNH VỰC TOÀN DIỆN:
       };
     }
     if(aiMute){
-      let prevVol=1.0;
+      let prevVol=prevSpeechVolume;
       aiMute.onclick=()=>{
         if(speechVolume>0){
           prevVol=speechVolume;
           speechVolume=0;
+          sessionStorage.setItem('safeWaterGlobalSound','off');
+          if(aiTts)aiTts.checked=false;
           if(aiVol)aiVol.value=0;
           if(aiVolVal)aiVolVal.textContent='0%';
           aiMute.textContent='🔇';
+          stopSpeaking();
         }else{
           speechVolume=prevVol||1.0;
+          prevSpeechVolume=speechVolume;
+          sessionStorage.setItem('safeWaterGlobalSound','on');
+          if(aiTts)aiTts.checked=true;
           if(aiVol)aiVol.value=speechVolume;
           if(aiVolVal)aiVolVal.textContent=Math.round(speechVolume*100)+'%';
           aiMute.textContent='🔊';

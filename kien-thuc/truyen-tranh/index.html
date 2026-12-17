@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../../" data-nav="kienthuc" translate="no" class="notranslate">
+<head>
+<meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Xem truyện tranh an toàn dưới nước.">
+<title>Truyện tranh an toàn dưới nước – SafeWater</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.comic-view{margin:18px auto;width:min(1180px,calc(100vw - 32px));max-width:none}
+main{max-width:1200px}
+.comic-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.comic-toolbar__right{display:flex;align-items:center;gap:10px}
+.comic-sound{min-width:48px;height:48px;padding:0!important;border-radius:16px;font-size:20px}
+.comic-title{text-align:center;margin:0 0 16px;color:var(--tx)}
+.comic-frame{overflow:hidden;border:1px solid var(--bd);border-radius:24px;background:var(--card);box-shadow:0 12px 32px #0a4a8a18}
+.comic-frame img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#edf7fb}
+.comic-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.comic-actions .b{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+@media(max-width:760px){
+  .comic-view{margin:12px auto;width:calc(100vw - 24px)}
+  main{max-width:none}
+  .comic-toolbar,.comic-actions{flex-wrap:wrap}
+  .comic-toolbar .b,.comic-actions .b{flex:1 1 calc(50% - 6px)}
+  .comic-toolbar__right{margin-left:auto}
+  .comic-title{font-size:24px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="comic-view">
+    <div class="comic-toolbar">
+      <a class="b o" href="../index.html">← Về trang học tập</a>
+      <div class="comic-toolbar__right">
+        <span id="comicCount" class="mu"></span>
+        <button id="comicSound" class="b o comic-sound" type="button" aria-label="Bật âm thanh giọng hướng dẫn" aria-pressed="false" title="Bật âm thanh giọng hướng dẫn">🔇</button>
+      </div>
+    </div>
+    <h1 id="comicTitle" class="comic-title">Truyện tranh</h1>
+    <div class="comic-frame">
+      <img id="comicImage" src="" alt="">
+    </div>
+    <div class="comic-actions">
+      <a id="previousComic" class="b o" href="#">← Truyện trước</a>
+      <a id="nextComic" class="b" href="#">Truyện tiếp theo →</a>
+    </div>
+  </div>
+</main>
+<script src="../../assets/js/core/dom.js"></script>
+<script src="../../assets/js/icons/sprite-line.js"></script>
+<script src="../../assets/js/icons/sprite-3d.js"></script>
+<script src="../../assets/js/core/icons.js"></script>
+<script src="../../assets/js/core/layout.js"></script>
+<script>
+(function(){
+  const comics=[
+    ['Bai_01_Duoi_nuoc_la_gi.webp','Đuối nước là gì?'],
+    ['Bai_02_Nhan_dien_noi_nguy_hiem.webp','Nhận diện nơi nguy hiểm'],
+    ['Bai_03_Nguyen_nhan_duoi_nuoc.webp','Nguyên nhân đuối nước'],
+    ['Bai_04_Nguyen_tac_phong_tranh.webp','Nguyên tắc phòng tránh'],
+    ['Bai_05_Hoc_boi_an_toan.webp','Học bơi an toàn'],
+    ['Bai_06_An_toan_khi_di_tau_thuyen.webp','An toàn khi đi tàu thuyền'],
+    ['Bai_07_An_toan_mua_mua_lu.webp','An toàn mùa mưa lũ'],
+    ['Bai_08_Ky_nang_tu_thoat_hiem.webp','Kỹ năng tự thoát hiểm'],
+    ['Bai_09_Cuu_duoi_an_toan.webp','Cứu đuối an toàn'],
+    ['Bai_10_Ghi_nho_bao_ve_ban_than.webp','Ghi nhớ bảo vệ bản thân']
+  ];
+  const params=new URLSearchParams(location.search);
+  let index=Math.max(1,Math.min(comics.length,parseInt(params.get('id'),10)||1))-1;
+  const [file,title]=comics[index];
+  document.title=`Bài ${index+1}: ${title} – SafeWater`;
+  document.querySelector('#comicTitle').textContent=`Bài ${index+1}: ${title}`;
+  document.querySelector('#comicCount').textContent=`Truyện ${index+1}/${comics.length}`;
+  document.querySelector('#comicImage').src=file;
+  document.querySelector('#comicImage').alt=`Truyện tranh bài ${index+1}: ${title}`;
+  document.querySelector('#previousComic').href=index===0?'?id=10':`?id=${index}`;
+  document.querySelector('#nextComic').href=index===comics.length-1?'?id=1':`?id=${index+2}`;
+
+  const soundButton=document.querySelector('#comicSound');
+  let soundEnabled=sessionStorage.getItem('safeWaterGlobalSound')==='on';
+  const guideText=`Bài ${index+1}: ${title}. Hãy quan sát từng ô trong truyện và nhớ các cách bảo vệ bản thân khi ở gần nước.`;
+
+  if(typeof window.SW?.stopSpeaking==='function')window.SW.stopSpeaking();
+
+  function updateSoundButton(){
+    soundButton.textContent=soundEnabled?'🔊':'🔇';
+    soundButton.setAttribute('aria-pressed',soundEnabled?'true':'false');
+    soundButton.setAttribute('aria-label',soundEnabled?'Tắt âm thanh giọng hướng dẫn':'Bật âm thanh giọng hướng dẫn');
+    soundButton.title=soundEnabled?'Tắt âm thanh giọng hướng dẫn':'Bật âm thanh giọng hướng dẫn';
+  }
+
+  function stopGuide(){
+    if(window.SW&&typeof window.SW.stopSpeaking==='function')window.SW.stopSpeaking();
+  }
+
+  updateSoundButton();
+  if(soundEnabled&&window.SW&&typeof window.SW.speakVietnamese==='function'){
+    window.SW.speakVietnamese(guideText);
+  }
+
+  soundButton.addEventListener('click',()=>{
+    soundEnabled=!soundEnabled;
+    sessionStorage.setItem('safeWaterGlobalSound',soundEnabled?'on':'off');
+    updateSoundButton();
+    if(soundEnabled&&typeof window.SW?.speakVietnamese==='function'){
+      window.SW.speakVietnamese(guideText);
+    }else{
+      stopGuide();
+    }
+  });
+
+  window.addEventListener('beforeunload',stopGuide);
+})();
+</script>
+</body>
+</html>

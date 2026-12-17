@@ -679,6 +679,11 @@
      8. KHỞI TẠO TỰ ĐỘNG
      ============================================================ */
   function initSafeBuddy() {
+    const isComicViewer = window.location.pathname.includes('/kien-thuc/truyen-tranh/');
+    if (isComicViewer) {
+      if (typeof window.SW?.stopSpeaking === 'function') window.SW.stopSpeaking();
+      return;
+    }
     createSafeBuddyDOM();
     runPageScript();
     startPeriodicReminders();
